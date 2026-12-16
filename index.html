@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Future Pulse Map Maker</title>
+<meta name="claude:search" content="Future Pulse Map Maker is a map editor for painting Hearts of Iron IV style provinces and states into custom nations. Nation names curve across their territory and the map exports as a PNG. Similar to MapChart, for alternate history maps.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+<header>
+<h1>Future Pulse Map Maker</h1>
+<button data-tool="paint" class="on" title="Paint (B)">Paint</button>
+<button data-tool="erase" title="Erase (E)">Erase</button>
+<button data-tool="lasso" title="Draw a loop to paint everything inside (L)">Lasso</button>
+<button data-tool="pick" title="Pick a nation from the map (I)">Pick</button>
+<button data-tool="pan" title="Move the map (H, or hold Space)">Move</button>
+<span class="sep"></span>
+<button data-unit="province" class="on">Province</button>
+<button data-unit="state" title="Also Shift+click">Whole state</button>
+<span class="sep"></span>
+<button id="undo" title="Ctrl+Z" disabled>Undo</button>
+<button id="redo" title="Ctrl+Y" disabled>Redo</button>
+<button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="fit">World</button>
+<span class="grow"></span>
+<button id="save">Save project</button>
+<button id="open">Load project</button><input type="file" id="file" accept=".json,application/json" hidden>
+<button id="export" class="on">Download PNG</button>
+</header>
+<aside>
+<h2>Nations</h2>
+<div id="nations"></div>
+<div class="row"><button id="add">+ New nation</button><button id="sample">Europe example</button></div>
+<div class="sw" id="swatches" title="Colour for the selected nation"></div>
+<h2>Find a state</h2>
+<div class="row"><input id="q" list="stl" placeholder="e.g. Bavaria, Luzon" style="flex:1;min-width:0"><datalist id="stl"></datalist><button id="qpaint">Paint</button></div>
+<h2>Map</h2>
+<label class="chk"><input type="checkbox" id="names" checked>Nation names on the map</label>
+<label class="chk"><input type="checkbox" id="caps" checked>Names in capitals</label>
+<label class="chk"><input type="checkbox" id="slines" checked>State borders</label>
+<label class="chk"><input type="checkbox" id="plines" checked>Province borders</label>
+<h2>Legend</h2>
+<label class="chk"><input type="checkbox" id="lgon">Show legend</label>
+<input id="lgtitle" placeholder="Legend title" style="width:100%">
+<p class="hint">Drag the legend to move it. Drag its corner to resize.</p>
+<h2>Controls</h2>
+<p class="hint">Click or drag to paint. Right-click erases. Shift+click paints a whole state. Scroll or pinch to zoom. Hold Space, or use the middle mouse button, to move.</p>
+<p class="hint"><b>Going back:</b> Ctrl+Z undoes (up to 300 steps), Ctrl+Y or Ctrl+Shift+Z redoes. The ↺ button on a nation turns all its land back into unclaimed land.</p>
+<button id="clear">Clear all</button>
+<p id="msg" role="status"></p>
+</aside>
+<div id="stage"><canvas id="map"></canvas><canvas id="over"></canvas><canvas id="legend"></canvas><div id="grip"></div><div id="tip"></div><div id="load">Loading map…</div></div>
+</div>
+<dialog id="dlg">
+<div class="row" style="flex-wrap:wrap">
+<label>Area <select id="area"><option value="view">What I see now</option><option value="nations">Fit my nations</option><option value="world">Whole world</option></select></label>
+<label>Width <select id="size"><option value="2000">2000 px</option><option value="4000" selected>4000 px</option><option value="6000">6000 px</option><option value="8000">8000 px</option></select></label>
+<span class="grow"></span><button id="go" class="on">Save PNG</button><button id="close">Close</button>
+</div>
+<img id="prev" alt="Preview of the exported map">
+<div id="dmsg" class="hint"></div>
+</dialog>
+<script src="data/map-data.js"></script>
+<script src="data/europe-example.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/labels.js"></script>
+<script src="js/render.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/files.js"></script>
+</body>
+</html>
