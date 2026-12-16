@@ -1,15 +1,16 @@
 'use strict';
 function say(t){$('#msg').textContent=t;}
-function project(){const o={};for(let p=1;p<=N;p++)if(owner[p])o[p]=owner[p];return{app:'province-map',v:1,nations,owner:o,opt};}
+function project(){const o={};for(let p=1;p<=N;p++)if(owner[p])o[p]=owner[p];return{app:'province-map',v:1,map:'vic3',nations,owner:o,opt};}
 function apply(d){
   if(d?.app!=='province-map'||!Array.isArray(d.nations))throw new Error('not a map project');
+  if(d.map!=='vic3')throw new Error('old map');
   nations=d.nations.map(n=>({id:n.id|0,name:String(n.name),color:/^#[0-9a-f]{6}$/i.test(n.color)?n.color:'#888888'}));
   owner=new Uint16Array(N+1);for(const[p,id]of Object.entries(d.owner||{}))if(+p>0&&+p<=N&&byId(id))owner[+p]=id;
   nextId=1+Math.max(0,...nations.map(n=>n.id));sel=nations[0]?.id||0;
   for(const k in opt)if(typeof d.opt?.[k]===typeof opt[k])opt[k]=d.opt[k];
   for(const id of['names','caps','slines','plines'])$('#'+id).checked=opt[id];$('#lgon').checked=opt.legend;$('#lgtitle').value=opt.title;
 }
-const KEY='province-map-v1';
+const KEY='province-map-vic3-v1';
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(project()));}catch{}}
 const downloads=window.claude?.use?window.claude.use('downloads'):null;
 async function saveFile(filename,blob){
@@ -24,7 +25,7 @@ $('#save').onclick=async()=>{try{await saveFile('map-project.json',new Blob([JSO
 $('#open').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const d=JSON.parse(await f.text());begin();apply(d);commit();say('Project loaded.');}catch{stroke=null;say('That file is not a saved map project.');}
+  try{const d=JSON.parse(await f.text());begin();apply(d);commit();say('Project loaded.');}catch(err){stroke=null;say(err.message==='old map'?'That project was made on the old map, so it cannot be loaded here.':'That file is not a saved map project.');}
 };
 
 function exportCanvas(width){

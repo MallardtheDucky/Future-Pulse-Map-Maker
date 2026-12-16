@@ -202,7 +202,7 @@ $('#clear').onclick=e=>{
 $('#sample').onclick=()=>{
   begin();owner.fill(0);nations=[];
   for(const[name,color,states]of EX){const n=addNation(name,color);for(const s of states){const i=D.states.indexOf(s);if(i>=0)for(const p of stateProvs[i])owner[p]=n.id;}}
-  fitRect(2620,230,3300,640);commit();
+  fitRect(...extent(allProv.filter(p=>owner[p])));commit();
 };
 addEventListener('keydown',e=>{
   if($('#dlg').open)return;

@@ -3,24 +3,16 @@ window.EUROPE_EXAMPLE = [
   "United Kingdom",
   "#a8405a",
   [
-   "Greater London Area",
-   "East Anglia",
-   "East Midlands",
+   "Home Counties",
    "West Midlands",
    "South West England",
    "Sussex",
-   "Gloucestershire",
    "Wales",
    "Lancashire",
    "Yorkshire",
-   "Northumberland",
-   "Cumbria",
    "Lothian",
-   "Lanark",
-   "Aberdeenshire",
    "Scottish Highlands",
    "Northern Ireland",
-   "Isle of Man",
    "Shetland Islands"
   ]
  ],
@@ -38,43 +30,27 @@ window.EUROPE_EXAMPLE = [
   "#4a6fb5",
   [
    "Ile de France",
-   "Centre Sud",
+   "Champagne",
    "Normandy",
    "Brittany",
-   "Picardy",
    "Nord Pas de Calais",
-   "Champagne",
-   "Alsace Lorraine",
    "Franche Comte",
    "Bourgogne",
    "Centre",
-   "Loire",
    "Poitou",
+   "Poitou II",
    "Limousin",
-   "Auvergne",
    "Aquitaine",
    "Midi Pyrenees",
-   "Pyrénées Atlantiques",
-   "Languedoc",
-   "Rhone",
-   "Savoy",
    "Alpes",
-   "Var",
-   "Bouches du Rhone",
-   "Corsica"
+   "Bouches du Rhone"
   ]
  ],
  [
   "Benelux Union",
   "#b9814f",
   [
-   "Holland",
    "Friesland",
-   "Brabant",
-   "Vlaanderen",
-   "Wallonie",
-   "Antwerpen",
-   "Luxembourg",
    "Ardennes"
   ]
  ],
@@ -82,23 +58,18 @@ window.EUROPE_EXAMPLE = [
   "Federal Republic of Germany",
   "#5a5752",
   [
-   "Brandenburg",
    "Rhineland",
+   "Moselland",
    "Westfalen",
-   "Hannover",
-   "Weser Ems",
    "Holstein",
    "Schleswig",
    "Mecklenburg",
-   "Vorpommern",
+   "Ostmark",
    "Sachsen",
    "Thüringen",
    "Hessen",
-   "Moselland",
-   "Baden",
    "Württemberg",
    "Franken",
-   "Niederbayern",
    "Oberbayern"
   ]
  ],
@@ -106,11 +77,7 @@ window.EUROPE_EXAMPLE = [
   "Kingdom of Denmark",
   "#8a7460",
   [
-   "Jylland",
-   "Sjaelland",
-   "Fyn",
-   "Sønderjylland",
-   "Bornholm"
+   "Jylland"
   ]
  ],
  [
@@ -120,19 +87,12 @@ window.EUROPE_EXAMPLE = [
    "Warszawa",
    "Lodz",
    "Poznan",
-   "Kielce",
-   "Kraków",
    "Lublin",
-   "Białystok",
-   "Katowice",
+   "Kraków",
    "Gdynia",
-   "Danzig",
    "Hinterpommern",
    "Niederschlesien",
-   "Oberschlesien",
-   "Ermland Masuren",
-   "Płock",
-   "Ostmark"
+   "Ermland Masuren"
   ]
  ],
  [
@@ -140,20 +100,14 @@ window.EUROPE_EXAMPLE = [
   "#2f8c85",
   [
    "Bohemia",
-   "Moravia",
-   "North Sudetenland",
-   "South Sudetenland",
-   "Czeské Slezsko",
-   "Tešínsko"
+   "Moravia"
   ]
  ],
  [
   "Slovak Republic",
   "#4d7ea8",
   [
-   "Western Slovakia",
-   "Eastern Slovakia",
-   "Southern Slovakia"
+   "Western Slovakia"
   ]
  ]
 ];
